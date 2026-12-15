@@ -42,8 +42,8 @@ else:
     print(f"Current discount: {product[2]}%")
 
 
-    choose = input("<-- Want to discount? (Y/N):")
-    if choose == 'Y' :
+    choose = input("<-- Want to change the discount? (Y/N):").strip().lower()
+    if choose == 'y' :
         new_discount = int(input("Enter new discount percentage: "))
         mycursor.execute("UPDATE Product SET Discount = %s WHERE ProductID = %s", 
             (new_discount, product_id))
